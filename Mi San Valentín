@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Para Ti ❤️</title>
+
+<!-- Vista previa para WhatsApp -->
+<meta property="og:title" content="Tengo algo para ti ❤️">
+<meta property="og:description" content="Haz clic para abrir tu sorpresa 💌">
+<meta property="og:image" content="https://TU-LINK-AQUI.com/preview.jpg">
+<meta property="og:type" content="website">
+
+<style>
+body{
+    margin:0;
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    background:#0d1b2a;
+    overflow:hidden;
+    font-family:cursive;
+}
+
+/* SOBRE */
+.envelope{
+    position:relative;
+    width:300px;
+    height:200px;
+    background:#ff4e50;
+    cursor:pointer;
+    transition:0.5s;
+}
+
+.envelope:before{
+    content:'';
+    position:absolute;
+    top:0;
+    left:0;
+    width:0;
+    height:0;
+    border-left:150px solid transparent;
+    border-right:150px solid transparent;
+    border-top:100px solid #fc913a;
+    transform-origin:top;
+    transition:0.5s;
+}
+
+.envelope.open:before{
+    transform:rotateX(180deg);
+}
+
+.letter{
+    position:absolute;
+    width:90%;
+    height:80%;
+    background:white;
+    top:10%;
+    left:5%;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    font-size:2rem;
+    color:#ff4e50;
+    transform:translateY(100%);
+    transition:0.5s;
+}
+
+.envelope.open .letter{
+    transform:translateY(0);
+}
+
+/* CORAZONES */
+.heart{
+    position:absolute;
+    color:red;
+    font-size:20px;
+    animation:float 4s linear infinite;
+}
+
+@keyframes float{
+    0%{
+        transform:translateY(0) scale(1);
+        opacity:1;
+    }
+    100%{
+        transform:translateY(-800px) scale(1.5);
+        opacity:0;
+    }
+}
+</style>
+</head>
+<body>
+
+<div class="envelope" onclick="openEnvelope()">
+    <div class="letter">Te Amo ❤️</div>
+</div>
+
+<script>
+function openEnvelope(){
+    document.querySelector('.envelope').classList.toggle('open');
+    createHearts();
+}
+
+function createHearts(){
+    for(let i=0;i<20;i++){
+        let heart = document.createElement("div");
+        heart.classList.add("heart");
+        heart.innerHTML="❤️";
+        heart.style.left=Math.random()*100+"vw";
+        heart.style.bottom="0px";
+        heart.style.fontSize=(20+Math.random()*30)+"px";
+        heart.style.animationDuration=(3+Math.random()*2)+"s";
+        document.body.appendChild(heart);
+
+        setTimeout(()=>{heart.remove();},4000);
+    }
+}
+</script>
+
+</body>
+</html>
